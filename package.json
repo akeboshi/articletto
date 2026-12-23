@@ -1,0 +1,6 @@
+{
+  "name": "articletto",
+  "private": true,
+  "scripts": { "test": "node test/app.test.js" },
+  "devDependencies": { "jsdom": "24.1.0" }
+}

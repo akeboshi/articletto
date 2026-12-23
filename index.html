@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Articletto</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://api.raindrop.io; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17130f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="feed" tabindex="-1" aria-label="記事カード" hidden></main>
+
+<nav id="nav" aria-label="カード送り" hidden>
+<button id="prev" aria-label="前のカード"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+<button id="next" aria-label="次のカード"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</nav>
+
+<div id="toast" role="status" hidden><span></span><button id="undo">元に戻す</button></div>
+
+<section id="setup" class="panel" hidden>
+<form>
+<h1>Raindropにつなぐ</h1>
+<p>Raindropの<a href="https://app.raindrop.io/settings/integrations" target="_blank" rel="noopener">設定画面</a>でアプリを作り、「Test token」をコピーして貼り付けてください。</p>
+<label for="token">テストトークン</label>
+<input id="token" type="password" autocomplete="off" spellcheck="false" required>
+<p class="note">トークンはこの端末のブラウザにだけ保存します。つなぐと、Raindropに「アーカイブ」と「お気に入り」のコレクションがなければ作成します。</p>
+<p id="error" role="alert"></p>
+<button class="main" type="submit">つなぐ</button>
+</form>
+</section>
+
+<section id="old" class="panel" hidden>
+<div>
+<h1>前からある記事が<span id="count"></span>件</h1>
+<p>保存から14日を過ぎた記事です。まとめてアーカイブすると、新しい記事だけで始められます。アーカイブした記事はRaindropに残ります。</p>
+<button class="main" id="sweep">まとめてアーカイブ</button>
+<button id="leave">残して今日から14日数える</button>
+</div>
+</section>
+
+<section id="message" class="panel" role="status" hidden><div><h1></h1><p></p><button class="main" id="retry">もう一度</button></div></section>
+
+<template id="card">
+<article class="card">
+<div class="art"><b aria-hidden="true"></b></div>
+<span class="tag k" aria-hidden="true">お気に入り</span><span class="tag n" aria-hidden="true">アーカイブ</span>
+<div class="text">
+<p class="src"></p><h2></h2><p class="sum"></p>
+<div class="acts">
+<button data-do="archive"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg></i>← アーカイブ</button>
+<a class="read" target="_blank" rel="noopener noreferrer" draggable="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.200 3 4.500v14c4-.3 7 .3 9 2 2-1.700 5-2.300 9-2v-14c-4-.3-7 .3-9 2zM12 6.500v14"/></svg></i>本文を読む</a>
+<button data-do="fav"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C5 15.500 3 12 3 8.800A4.800 4.800 0 0 1 12 6.500 4.800 4.800 0 0 1 21 8.800C21 12 19 15.500 12 20.500z"/></svg></i>お気に入り →</button>
+</div>
+</div>
+</article>
+</template>
+<template id="last">
+<section class="card" id="end"><h2>今日はここまで</h2><p id="rest"></p>
+<button id="reload">最新の記事を読み込む</button>
+<a href="https://app.raindrop.io/" target="_blank" rel="noopener">Raindropを開く</a>
+<button id="logout">この端末の接続を解除</button></section>
+</template>
+<script src="app.js"></script>
+</body>
+</html>
